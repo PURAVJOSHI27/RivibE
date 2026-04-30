@@ -12,6 +12,8 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/backend/index.js" },
+    { "source": "/", "destination": "/frontend/landing.html" },
     { "source": "/(.*)", "destination": "/frontend/$1" }
   ]
+
 }
