@@ -1,0 +1,90 @@
+/* Navigation & Search */
+.content-side {
+    width: 60%;
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+.inner-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-shrink: 0;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 8px 15px;
+    border-radius: 20px;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    width: 100%;
+}
+
+.menu { display: flex; gap: 25px; }
+.menu a { text-decoration: none; color: #000; font-weight: 800; font-size: 11px; }
+
+/* Home Page Sections */
+#artist-view {
+    flex-grow: 1;
+    overflow-y: auto;
+    min-height: 0;
+    padding-bottom: 50px;
+}
+
+.artist-header { margin-bottom: 30px; }
+.artist-name { font-size: clamp(40px, 8vw, 110px); line-height: 0.8; font-weight: 900; text-transform: uppercase; }
+.genres { font-size: 11px; color: var(--text-grey); margin-top: 15px; font-weight: 800; }
+.section-title { font-size: 11px; font-weight: 900; margin-bottom: 20px; color: var(--accent-red); letter-spacing: 1px; }
+
+.trending-section { margin-bottom: 40px; }
+.trending-container { display: flex; flex-direction: column; gap: 15px; }
+
+.tracklist-container { margin-bottom: 10px; }
+.track-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.track-row:hover { transform: translateX(5px); }
+.row-num { width: 35px; color: var(--text-grey); font-weight: 400; }
+.album-art { width: 40px; height: 40px; background-color: #ddd; margin-right: 20px; background-size: cover; border-radius: 4px; }
+.row-info { flex-grow: 1; display: flex; flex-direction: column; }
+.row-info .album { font-weight: 400; color: var(--text-grey); font-size: 10px; }
+
+.view-more {
+    text-align: right;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--accent-red);
+    cursor: pointer;
+    text-decoration: underline;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RI/vibE | Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="interface-card">
+        <div class="vinyl-container" id="vinyl-controls">
+            <svg class="progress-ring">
+                <circle class="progress-bg" stroke="rgba(0,0,0,0.05)" stroke-width="3" fill="transparent" />
+                <circle class="progress-ring__circle" stroke="#C54C3E" stroke-width="3" fill="transparent" />
+                <circle class="progress-dot" r="6" fill="#C54C3E" />
+            </svg>
+
+            <div class="vinyl-disk">
+                <div class="vinyl-texture"></div>
+                <div class="vinyl-label">
+                    <div class="play-pause-btn">▶</div>
+                    <div class="equalizer">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="playing-info">
+                <span class="track-num">01.</span>
+                <span class="track-name">NOT PLAYING</span>
+            </div>
+
+            <div class="progress-container">
+                <span id="current-time">0:00</span> / <span id="total-duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="content-side">
+            <div class="inner-nav">
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="songSearch" placeholder="SEARCH FOR SONGS, ALBUMS, ARTISTS"
+                        autocomplete="off">
+                    <div id="searchSuggestions" class="search-suggestions"></div>
+                </div>
+                <div class="menu">
+                    <a href="javascript:void(0)" onclick="toggleAbout()">ABOUT</a>
+                    <a href="#">COLLECTION</a>
+                    <a href="javascript:void(0)" onclick="toggleArtist()">ARTISTS</a>
+                    <a href="#">RADIO</a>
+                </div>
+                <button id="themeToggle" class="theme-toggle-btn">🌙</button>
+            </div>
+
+            <!-- Internal About Section Overlay -->
+            <div id="about-section" class="about-panel">
+                <div class="about-header">
+                    <div class="header-main">
+                        <h2>STATION<br>SPECIFICATIONS</h2>
+                        <p class="serial-no">MODEL: RV-2026 // TYPE: AMBIENT STREAMER</p>
+                    </div>
+                    <button class="close-btn" onclick="toggleAbout()">CLOSE / ×</button>
+                </div>
+
+                <hr class="divider">
+
+                <div class="about-main-content">
+                    <div class="about-grid">
+                        <div class="grid-item">
+                            <h3>PURPOSE</h3>
+                            <p>Designed as a high-fidelity sanctuary for sound seekers. RI/vibE focuses on the
+                                intersection of minimalist design and immersive audio experiences.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>CURATION</h3>
+                            <p>100% human-curated soundscapes. We specialize in Lo-Fi, Ambient, and Downtempo rhythms
+                                that facilitate deep work and relaxation.</p>
+                        </div>
+                        <div class="radio-schematic">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000"
+                                alt="Radio Wave">
+                            <span>SIGNAL FREQUENCY: 44.1kHz // HI-RES AUDIO ENABLED</span>
+                        </div>
+
+                        <div class="grid-item">
+                            <h3>ENGINEERING</h3>
+                            <p>Built with a zero-noise interface philosophy. Every pixel is placed to serve the rhythm,
+                                ensuring your focus remains on the frequency.</p>
+                        </div>
+                        <div class="grid-item">
+                            <h3>LOCATION</h3>
+                            <p>Broadcasted from the heart of India. Serving a global community of late-night listeners
+                                since 2024.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-visuals">
+                        <div class="visual-card">
+                            <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&q=80&w=400"
+                                alt="Vinyl Mechanism">
+                            <p>INTERNAL DRIVE SCHEMATIC</p>
+                        </div>
+                        <div class="visual-card">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=400"
+                                alt="Radio Components">
+                            <p>RECEIVER MODULE 09</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-footer">
+                    <p>RI/vibE VER. 2.0.4 // ALL RIGHTS RESERVED.</p>
+                    <div class="status-indicator">● LIVE SIGNAL</div>
+                </div>
+            </div>
+
+            <!-- Artist Profile Section Overlay -->
+            <div id="artist-section" class="about-panel">
+                <div class="about-header">
+                    <div class="header-main">
+                        <h2 id="spec-artist-name">TOP<br>ASSETS</h2>
+                        <p class="serial-no" id="artist-serial-no">DATABASE: RI/vibE // STATUS: ACTIVE STREAM</p>
+                        <div class="search-bar" id="artist-search-container" style="margin-top: 20px; width: 100%; max-width: 400px;">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="artistGlobalSearch" placeholder="SEARCH FOR ARTISTS"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="close-btn" id="artist-back-btn" onclick="showArtistList()"
+                            style="display:none; margin-right: 10px;">← LIST</button>
+                        <button class="close-btn" onclick="toggleArtist()">CLOSE / ×</button>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Artist List View -->
+                <div id="artist-list-view" class="artist-list-grid">
+                    <!-- Dynamic artist list will be injected here -->
+                    <p style="padding: 20px;">Fetching global audio assets...</p>
+                </div>
+
+                <!-- Individual Artist Profile View (Hidden by default) -->
+                <div id="artist-profile-view" style="display: none;">
+                    <div class="about-main-content">
+                        <div class="about-grid">
+                            <div class="grid-item">
+                                <h3>VIBE FREQUENCY</h3>
+                                <p>Consistent 432Hz tuning. Optimized for deep introspection and high-fidelity chill-hop
+                                    sessions.</p>
+                            </div>
+
+                            <div class="radio-schematic">
+                                <div class="waveform-container">
+                                    <canvas id="artist-waveform"></canvas>
+                                </div>
+                                <span>ACOUSTIC FOOTPRINT: ANALYZED</span>
+                            </div>
+
+                            <div class="grid-item">
+                                <h3>ORIGIN</h3>
+                                <p>Synthesized in the independent circuits. Representing the core evolution of the
+                                    RI/vibE sound aesthetic.</p>
+                            </div>
+                            <div class="grid-item">
+                                <h3>LATEST OUTPUT</h3>
+                                <p id="latest-release">LATEST FREQUENCY DETECTED</p>
+                            </div>
+
+                            <div class="grid-item" style="grid-column: span 2; margin-top: 20px;">
+                                <h3>TOP FREQUENCIES (TRACKLIST)</h3>
+                                <div id="artist-tracklist" class="tracklist-container"
+                                    style="max-height: 250px; overflow-y: auto;">
+                                    <!-- Artist songs will be rendered here -->
+                                </div>
+                            </div>
+
+                            <div class="grid-item" style="grid-column: span 2; margin-top: 20px; position: relative;">
+                                <h3>TOP ALBUMS (ASSETS)</h3>
+                                <div class="albums-carousel-container"
+                                    style="position: relative; display: flex; align-items: center; gap: 10px;">
+                                    <button class="album-scroll-btn" onclick="scrollAlbumsLeft()">&lt;</button>
+                                    <div id="artist-albums" class="artist-albums-row" style="flex-grow: 1;">
+                                        <!-- Artist albums will be rendered here -->
+                                    </div>
+                                    <button class="album-scroll-btn" onclick="scrollAlbumsRight()">&gt;</button>
+                                </div>
+                                <div id="view-all-albums" class="view-more" style="display: none; margin-top: 10px;">
+                                    VIEW ALL ALBUMS</div>
+                            </div>
+                        </div>
+
+                        <div class="about-visuals">
+                            <div class="visual-card">
+                                <img id="artist-api-image"
+                                    src="https://via.placeholder.com/300/000000/ffffff?text=LOADING+IMAGE"
+                                    alt="Artist Profile">
+                                <p>VISUAL IDENTIFICATION MODULE</p>
+                            </div>
+                            <div class="visual-card-small">
+                                <div class="stat-row"><span>REACH:</span> <strong id="artist-stats">--</strong></div>
+                                <div class="stat-row"><span>GENRE:</span> <strong>ELECTRONICA / CHILL</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-footer">
+                    <p>RI/vibE ARTIST DATABASE // ENCRYPTED ACCESS</p>
+                    <div class="status-indicator">● LINK ESTABLISHED</div>
+                </div>
+            </div>
+
+            <!-- Album View Section (Right Side Animation) -->
+            <div id="album-section" class="about-panel">
+                <div class="about-header">
+                    <div class="header-main">
+                        <h2 id="spec-album-name">ALBUM<br>ASSET</h2>
+                        <div class="search-bar" style="margin-top: 20px; width: 100%; max-width: 400px;">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="albumLocalSearch" placeholder="FILTER TRACKS IN THIS ASSET"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <button class="close-btn" onclick="toggleAlbumView()">CLOSE / ×</button>
+                </div>
+
+                <hr class="divider">
+
+                <div id="album-songs-container" class="tracklist-container" style="padding-bottom: 100px;">
+                    <!-- Album songs will be rendered here -->
+                    <p style="padding: 20px; opacity: 0.5;">Extricating album frequencies...</p>
+                </div>
+
+                <div class="about-footer">
+                    <p>RI/vibE ALBUM DECODER // HI-RES OUTPUT</p>
+                    <div class="status-indicator">● ASSET LOADED</div>
+                </div>
+            </div>
+
+            <div id="artist-view">
+                <div class="artist-header">
+                    <h1 class="artist-name">RI/vibE<br>MUSIC</h1>
+                    <p class="genres">EXPLORE THE BEST OF RI/vibE TRENDING</p>
+                </div>
+
+                <div class="trending-section">
+                    <h3 class="section-title">TRENDING ON RI/vibE</h3>
+                    <div class="trending-container" id="trendingList">
+                        <!-- Top 5 Trending songs will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="popular-section">
+                    <h3 class="section-title">POPULAR</h3>
+                    <div class="tracklist-container">
+                        <!-- Tracks will be rendered here -->
+                    </div>
+                </div>
+                <div class="view-more" id="loadMoreBtn">VIEW MORE</div>
+            </div>
+
+            <div id="player-view" style="display: none;">
+                <div class="player-content">
+                    <div class="poster-side">
+                        <img id="current-poster" src="" alt="Album Poster" class="medium-poster">
+                        <div class="player-controls">
+                            <button id="prevBtn" class="control-btn">⏮</button>
+                            <button id="mainPlayPauseBtn" class="control-btn play-main">▶</button>
+                            <button id="nextBtn" class="control-btn">⏭</button>
+                        </div>
+                        <div class="volume-container">
+                            <span class="vol-icon">🔊</span>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+                        </div>
+                        <button class="back-btn" id="backToTracks">← BACK TO TRACKS</button>
+                    </div>
+                    <div class="lyrics-container">
+                        <h2 id="player-song-title">Song Title</h2>
+                        <p id="player-artist-name">Artist Name</p>
+                        <div class="lyrics-placeholder">
+                            <p id="lyrics-text">Loading lyrics...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" style="display:none"></audio>
+    <script src="js/theme.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

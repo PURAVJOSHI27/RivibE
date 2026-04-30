@@ -1,0 +1,228 @@
+:root {
+    --bg-grey: #D6D6D2;
+    --card-white: #F1F1EF;
+    --red-accent: #C54C3E;
+    --dot-color: #CCCCCC;
+    --text-main: #000000;
+}
+
+body.dark-mode {
+    --bg-grey: #0F0F0F;
+    --card-white: #1A1A1A;
+    --dot-color: #333333;
+    --text-main: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-grey);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.landing-container {
+    background-color: var(--card-white);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Vinyl Section */
+.hero-vinyl-section {
+    width: 42%;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.vinyl-disk-giant {
+    width: 100vh; /* Scale with height */
+    height: 100vh;
+    background: radial-gradient(circle, #222 0%, #000 100%);
+    border-radius: 50%;
+    position: absolute;
+    left: -50vh; /* Half bleeds off */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 10px 0 50px rgba(0,0,0,0.3);
+    animation: rotate-giant 8s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes rotate-giant {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.label-center {
+    width: 20vh;
+    height: 20vh;
+    background: #EAE3D5;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.brand-red { color: var(--red-accent); font-weight: bold; font-size: 1.8vh; margin-bottom: 1vh; }
+.eq-bars { display: flex; gap: 0.5vh; }
+.eq-bars span { width: 0.4vh; height: 2.5vh; background: var(--red-accent); }
+
+.track-info-overlay {
+    position: absolute;
+    left: 55vh;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 900;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--red-accent);
+    border-radius: 50%;
+}
+
+/* Right Text Section */
+.hero-text-section {
+    width: 58%;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #ddd;
+    /* The Dot Grid */
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 40px 40px; /* Slightly larger dots */
+}
+
+.top-header h1 {
+    font-size: 70px;
+    font-weight: 900;
+    text-align: right;
+    padding: 20px 50px;
+    letter-spacing: -4px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.grid-content {
+    padding: 0 80px;
+    flex-grow: 1;
+}
+
+.enter-trigger {
+    text-decoration: none;
+    color: var(--text-main);
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.enter-trigger:hover {
+    transform: translateX(10px);
+}
+
+.main-title {
+    font-size: 105px; /* Bigger, bolder impact */
+    line-height: 0.8;
+    font-weight: 900;
+    letter-spacing: -7px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main);
+    transition: all 0.4s ease;
+}
+
+/* Hover effect for a "Chill" glow */
+.enter-trigger:hover .outline-text {
+    color: #000;
+    -webkit-text-stroke: 1.5px #000;
+    letter-spacing: -2px; /* Pulls letters together on hover */
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 420px;
+    font-weight: 400; /* Regular weight for better readability */
+    color: #333;
+    letter-spacing: 0.2px;
+    margin-bottom: 30px;
+}
+
+.tags {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #000;
+}
+
+.footer-cta {
+    text-align: right;
+    margin-top: 40px;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* Bottom Detail */
+.bottom-branding {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #666;
+}
+
+/* Hover Effects */
+.enter-trigger:hover .outline-text {
+    color: var(--red-accent);
+    -webkit-text-stroke: 1.5px var(--red-accent);
+}
+
+.theme-toggle-btn {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    background: none;
+    border: 1px solid var(--text-main);
+    color: var(--text-main);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+    z-index: 1000;
+    transition: all 0.3s;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--text-main);
+    color: var(--card-white);
+}
+
+body.dark-mode .label-center { background: #111; color: #FFF; }
+body.dark-mode .description { color: #AAA; }
+body.dark-mode .tags { color: #FFF; }
+body.dark-mode .footer-cta { color: #FFF; }
+body.dark-mode .bottom-branding { color: #888; }
+body.dark-mode .hero-text-section { border-left-color: #333; }
